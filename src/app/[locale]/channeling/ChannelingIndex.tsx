@@ -47,7 +47,7 @@ export default function ChannelingIndex({ themes }: ChannelingIndexProps) {
       <div className="mb-6 flex flex-col gap-3">
         <div className="relative">
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label={t("searchLabel")}

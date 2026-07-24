@@ -18,7 +18,7 @@ test.describe("Conscious Channeling browse", () => {
     expect(initialCount).toBeGreaterThan(10);
 
     // Searching narrows the list.
-    await page.getByRole("searchbox").fill("grief");
+    await page.getByRole("textbox").fill("grief");
     await expect(cards).not.toHaveCount(initialCount);
     await expect(page.getByRole("link", { name: /Grief/i }).first()).toBeVisible();
   });
