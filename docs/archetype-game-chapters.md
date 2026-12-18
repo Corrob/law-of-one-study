@@ -191,7 +191,7 @@ Because only Mind cards exist, the cycle always matches. The primary archetype s
 > **Teaching** (when Catalyst and Experience have both been played)
 > **Process.** You have received and you have digested. Choose one Moment that stayed with you: it is resolved now.
 
-### Moment 1.5: The evening (face up)
+### Moment 1.5: The evening (face down)
 
 > Home. The day is still going on in your head: the report, the green coat, tomorrow's list. Your sister's name lights up the phone. You watch it ring.
 
@@ -238,7 +238,8 @@ Shown when fewer than 3 were processed:
 ## Notes for the next pass
 
 - **Resonance spread.** Across Chapter 1, each of the four cards is the primary once or twice (Potentiator 1, Catalyst 2, Experience 1, Matrix 1) and each is a secondary at least once. Acting as yourself rescues one Moment per run.
-- **Unveil has little to reveal here.** With one face-down Moment, Unveil only matters if Matrix and Potentiator are both played in the first two turns. Either add a second face-down Moment (1.5 is a candidate) or accept that Chapter 1 mostly introduces the idea.
+- **Unveil.** Moment 1.5 is now face down as well as 1.3, so Unveil has something to reveal whenever Matrix and Potentiator are both played before the evening.
+- **Prototype.** Both chapters are playable at `/play` (English only, not linked from the navigation). Content lives in `src/lib/game/content/`, rules in `src/lib/game/engine.ts`.
 - **The stranger** is the recurring figure from the design document. Her line is deliberately the nearest the story comes to naming the veil.
 - **Not yet written:** per-locale text, the miss lines for returning Moments on their second showing, and anything for Chapter 2.
 - **To verify:** every session reference, and whether the pre-veil details in P2 and P3 (no offence taken, no fear of death) are supported by session 83 or need softening.
