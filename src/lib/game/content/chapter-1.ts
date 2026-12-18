@@ -14,20 +14,37 @@ export const CHAPTER_1: Chapter = {
   hand: ["matrix-mind", "potentiator-mind", "catalyst-mind", "experience-mind"],
   significators: ["significator-mind"],
   passAt: 3,
+  goal: "Meet at least 3 of the day's 5 Moments.",
   opening: [
     {
       kind: "story",
-      text: "A veil comes down between the waking mind and the deep one.\n\nYou open your eyes in a narrow bed. It is still dark and the heating is ticking. You are thirty-four, or you think you are. You have a job you need to get to.\n\nYou do not remember being anything else.",
+      text: "The Logos tries its experiment. A veil comes down between the waking mind and the deep one, and the being you were watching forgets everything. From here on, you are that being.\n\nYou open your eyes in a narrow bed. It is still dark and the heating is ticking. You are thirty-four, or you think you are. You have a job you need to get to.\n\nYou do not remember being anything else.",
     },
     {
       kind: "teaching",
-      text: "The same two cards, and two new ones, but something is between them now. Reaching no longer always arrives. Each Moment asks for something in particular, and an answer that does not meet it leaves the Moment with you.",
+      text: "This chapter is one ordinary day: waking, the tram to work, a meeting, and the evening at home. Five Moments.\n\nYour goal is to meet at least three of them.\n\nBefore the veil every answer worked. Now each Moment needs a particular kind of answer. Under each Moment you will see what it is like from the inside. Match that to the card whose \u201cuse when\u201d line fits best.",
+    },
+    {
+      kind: "teaching",
+      text: "A card that fits meets the Moment. A card that does not fit leaves the Moment with you, and it comes back later in the day for a second try.\n\nNothing is lost by trying. If no card seems right, you can answer as yourself once.",
+    },
+    {
+      kind: "teaching",
+      archetypeId: "catalyst-mind",
+      text: "New card. Catalyst of Mind: receive.\n\nCatalyst is anything that arrives and has not yet been worked with: a message, a remark, a surprise. It carries no meaning until you give it one. Play this card when something has just arrived, to take it in as it is before deciding what it means. (93.11)",
+    },
+    {
+      kind: "teaching",
+      archetypeId: "experience-mind",
+      text: "New card. Experience of Mind: digest.\n\nOnce something has happened, you make something of it and keep that. What you keep colours how the next thing looks. Play this card when something has already happened, to look at what you made of it. (94.12)",
     },
   ],
   moments: [
     {
       id: "c1-dream",
       title: "The dream",
+      scene: "6:40 · Your bed",
+      need: "The thing you want is inside you, and thinking harder is not reaching it.",
       text: "You were dreaming, and it mattered. You had hold of it a second ago. Now there is only the shape of where it was.",
       complex: "mind",
       primary: "potentiator",
@@ -56,6 +73,8 @@ export const CHAPTER_1: Chapter = {
     {
       id: "c1-message",
       title: "The message",
+      scene: "8:15 · The tram",
+      need: "Something has just arrived, and you are already deciding what it means.",
       text: "On the tram your phone lights up. Tomas, from work: “Can we talk about your part of the report when you're in?” Your stomach drops, and by the next stop you have written the whole conversation in your head, and it goes badly.",
       complex: "mind",
       primary: "catalyst",
@@ -78,17 +97,13 @@ export const CHAPTER_1: Chapter = {
         },
         self: { text: "You type “Sure, see you at ten,” and you send it." },
       },
-      after: [
-        {
-          kind: "teaching",
-          text: "Catalyst of Mind: receive. Everything that comes before your notice and has not yet been worked with is catalyst. It comes from outside, and it carries no meaning until you give it one. (93.11–93.12)",
-        },
-      ],
     },
     {
       id: "c1-stranger",
       title: "The stranger",
-      text: "At the stop, an old woman in a green coat is looking at you with open interest. As the doors open she says, pleasantly, “You look like someone who's forgotten something,” and gets on.",
+      scene: "8:40 · Your stop",
+      need: "Something unexpected has just been handed to you.",
+      text: "As you get off, an old woman in a green coat is looking at you with open interest. As the doors open she says, pleasantly, “You look like someone who's forgotten something,” and gets on.",
       complex: "mind",
       primary: "catalyst",
       secondary: ["potentiator"],
@@ -117,6 +132,8 @@ export const CHAPTER_1: Chapter = {
     {
       id: "c1-meeting",
       title: "The meeting",
+      scene: "10:00 · The office",
+      need: "It has happened, and it was not what you told yourself it would be.",
       text: "Ten o'clock. Tomas shuts the door and says, “Your section's the only part that makes sense. Could you help me fix mine?” You say of course. Walking back to your desk you realise you have been braced since the tram.",
       complex: "mind",
       primary: "experience",
@@ -141,16 +158,12 @@ export const CHAPTER_1: Chapter = {
           text: "You were wrong about the morning. You tell Tomas so and he laughs. So do you.",
         },
       },
-      after: [
-        {
-          kind: "teaching",
-          text: "Experience of Mind: digest. Catalyst that has been worked with becomes experience, and experience is kept with a lean to it. What you make of this one shapes how the next one looks. (92.14, 94.12)",
-        },
-      ],
     },
     {
       id: "c1-evening",
       title: "The evening",
+      scene: "Evening · Home",
+      need: "Your head is full. There is no room for one more thing.",
       text: "Home. The day is still going on in your head: the report, the green coat, tomorrow's list. Your sister's name lights up the phone. You watch it ring.",
       complex: "mind",
       primary: "matrix",

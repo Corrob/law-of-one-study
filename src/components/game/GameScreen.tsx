@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type { Chapter } from "@/lib/schemas/game";
 import { getArchetype } from "@/lib/game/archetypes";
 import { SELF, canActAsSelf, getMoment, processTargets } from "@/lib/game/engine";
+import { explainResult } from "@/lib/game/explain";
 import { closingPanels, resultPanels, useArchetypeGame } from "@/hooks/useArchetypeGame";
 import { MomentQueue } from "./MomentQueue";
 import { MomentView } from "./MomentView";
@@ -55,9 +56,12 @@ export function GameScreen({ chapter, onFinish }: GameScreenProps) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <p className="text-sm text-[var(--lo1-stardust)]">
-          {chapter.preVeil ? "Resolved" : "Processed"} {game.processed.length} of {total}
-        </p>
+        <div className="text-sm">
+          <p className="text-[var(--lo1-text-light)]">Goal: {chapter.goal}</p>
+          <p className="text-[var(--lo1-stardust)]">
+            {chapter.preVeil ? "Resolved" : "Met"} {game.processed.length} of {total}
+          </p>
+        </div>
         <div className="w-48">
           <Tableau played={game.tableau} significators={chapter.significators} />
         </div>
@@ -70,6 +74,7 @@ export function GameScreen({ chapter, onFinish }: GameScreenProps) {
           answer={getMoment(chapter, last.momentId).answers[last.answerId]}
           outcome={last.outcome}
           returns={last.returns}
+          why={explainResult(chapter, last)}
           panels={resultPanels(chapter, state)}
           onNext={next}
         />

@@ -13,20 +13,37 @@ export const PROLOGUE: Chapter = {
   hand: ["matrix-mind", "potentiator-mind"],
   significators: ["significator-mind"],
   passAt: 0,
+  goal: "Watch three moments of one life, and choose how it meets each.",
   opening: [
     {
       kind: "story",
-      text: "You are a Logos, and you have made a world.\n\nOn it walks one of your own. It knows what it is. It knows what you are. It has not forgotten a single thing, because there is nothing yet that could make it forget.\n\nWatch it meet its day.",
+      text: "You are a Logos: a creator, and the world below is yours.\n\nOn it, one of your people is starting an ordinary day. This is a world with no veil. Its people remember everything, including that they are part of you.\n\nYou will watch this one through three moments of its life: a morning, a midday, and its last evening.",
     },
     {
       kind: "teaching",
-      text: "These are archetypes: the ways a mind can meet a moment. For now there are two in your hand, and one on the board that is simply the one who meets it.\n\nMatrix of Mind: reach. The waking mind, turning toward something.\n\nPotentiator of Mind: listen. The deep mind, where everything is kept.\n\nSignificator of Mind: be. The self. Choose it to answer with no card at all.",
+      text: "In each Moment you choose how this being meets what comes. You choose by playing an archetype: one of the basic ways a mind can meet a moment.\n\nYou start with two archetype cards and learn more as the story goes on. There are 22 in all.",
+    },
+    {
+      kind: "teaching",
+      archetypeId: "matrix-mind",
+      text: "Matrix of Mind: reach.\n\nThis is the waking mind: fresh, open, turning toward something. Play it to have the being reach for what it wants with a clear mind.",
+    },
+    {
+      kind: "teaching",
+      archetypeId: "potentiator-mind",
+      text: "Potentiator of Mind: listen.\n\nThis is the deep mind, underneath thought, where everything is kept. Play it to have the being go still and let what is underneath come up.",
+    },
+    {
+      kind: "teaching",
+      archetypeId: "significator-mind",
+      text: "Significator of Mind: be.\n\nThis is the self: the one who is actually meeting the moment. It is not in your hand. It is always on the board, and once per chapter you can choose it to answer simply as yourself, with no card.",
     },
   ],
   moments: [
     {
       id: "p1-question",
       title: "The question",
+      scene: "Morning",
       text: "A question comes to the one you are watching: where was I, before I was here?",
       complex: "mind",
       answers: {
@@ -48,6 +65,7 @@ export const PROLOGUE: Chapter = {
     {
       id: "p2-fruit",
       title: "The fruit",
+      scene: "Midday",
       text: "It has gathered fruit all morning. Another of your own walks up, takes the fruit and eats it.",
       complex: "mind",
       answers: {
@@ -73,6 +91,7 @@ export const PROLOGUE: Chapter = {
     {
       id: "p3-door",
       title: "The door",
+      scene: "Its last evening",
       text: "Its body is old now. It knows what dying is: a door it has used before. It lies down.",
       complex: "mind",
       answers: {
@@ -93,7 +112,7 @@ export const PROLOGUE: Chapter = {
     },
     {
       kind: "teaching",
-      text: "You resolved every Moment, and nothing changed. That is the lesson of this chapter. Ra describes experience before the veil as pale, with so little pull toward choosing that beings repeated the same cycle many times over. (82.18, 82.21)",
+      text: "You resolved every Moment, and nothing changed. That is the lesson of this chapter. Ra describes experience before the veil as pale, with so little pull toward choosing that beings repeated the same cycle many times over. (82.18, 82.21)\n\nIn the next chapter the veil falls. From then on, which archetype you choose will matter.",
     },
   ],
   closingFail: [],

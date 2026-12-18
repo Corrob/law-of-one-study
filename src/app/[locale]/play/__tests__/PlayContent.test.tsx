@@ -33,8 +33,9 @@ describe("PlayContent", () => {
     await user.click(screen.getByRole("button", { name: /Before the Veil/ }));
 
     const cont = () => user.click(screen.getByRole("button", { name: "Continue" }));
-    await cont();
-    await cont();
+    for (let i = 0; i < 5; i++) {
+      await cont();
+    }
     for (let i = 0; i < 3; i++) {
       await user.click(screen.getByRole("button", { name: /^Embody Matrix of Mind/ }));
       await cont();

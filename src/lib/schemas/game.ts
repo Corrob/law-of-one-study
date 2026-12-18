@@ -31,7 +31,9 @@ export const ArchetypeSchema = z.object({
   cycle: CycleSchema,
   /** Plain one-word verb shown on the card. */
   verb: z.string().min(1),
-  /** One-line gloss of the function. */
+  /** Short clause completing "Use it…", e.g. "when something has just arrived". */
+  useWhen: z.string().min(1),
+  /** What embodying it means, in plain words. */
   gloss: z.string().min(1),
 });
 export type Archetype = z.infer<typeof ArchetypeSchema>;
@@ -40,6 +42,8 @@ export type Archetype = z.infer<typeof ArchetypeSchema>;
 export const PanelSchema = z.object({
   kind: z.enum(["story", "teaching"]),
   text: z.string().min(1),
+  /** When set, the panel introduces this archetype and shows its card. */
+  archetypeId: z.string().optional(),
 });
 export type Panel = z.infer<typeof PanelSchema>;
 
@@ -54,7 +58,11 @@ export type AnswerText = z.infer<typeof AnswerTextSchema>;
 export const MomentSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
+  /** Where and when, e.g. "8:15 · The tram". Keeps the story followable. */
+  scene: z.string().optional(),
   text: z.string().min(1),
+  /** Plain statement of what the Moment is like inside. Shown in guided chapters. */
+  need: z.string().optional(),
   complex: CycleSchema,
   /** The stage this Moment asks for. Absent before the veil. */
   primary: StageSchema.optional(),
@@ -84,6 +92,8 @@ export const ChapterSchema = z.object({
   significators: z.array(z.string()),
   /** Moments that must be processed to pass. */
   passAt: z.number().int().min(0),
+  /** One sentence telling the player what they are trying to do. */
+  goal: z.string().min(1),
   opening: z.array(PanelSchema),
   moments: z.array(MomentSchema).min(1),
   closingPass: z.array(PanelSchema),

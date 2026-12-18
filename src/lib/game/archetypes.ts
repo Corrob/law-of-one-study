@@ -26,7 +26,8 @@ const RAW: Archetype[] = [
     stage: "matrix",
     cycle: "mind",
     verb: "reach",
-    gloss: "The waking mind, turning toward something.",
+    useWhen: "when your mind is too full, or stuck on one track",
+    gloss: "Come back to a fresh, open mind and reach from there.",
   },
   {
     id: "potentiator-mind",
@@ -35,7 +36,8 @@ const RAW: Archetype[] = [
     stage: "potentiator",
     cycle: "mind",
     verb: "listen",
-    gloss: "The deep mind, where everything is kept.",
+    useWhen: "when the answer is not in your thoughts",
+    gloss: "Be still and let what is underneath come up.",
   },
   {
     id: "catalyst-mind",
@@ -44,7 +46,8 @@ const RAW: Archetype[] = [
     stage: "catalyst",
     cycle: "mind",
     verb: "receive",
-    gloss: "What arrives, before you have made anything of it.",
+    useWhen: "when something has just arrived",
+    gloss: "Take it in as it is, before deciding what it means.",
   },
   {
     id: "experience-mind",
@@ -53,7 +56,8 @@ const RAW: Archetype[] = [
     stage: "experience",
     cycle: "mind",
     verb: "digest",
-    gloss: "What you make of what arrived, and keep.",
+    useWhen: "when something has already happened",
+    gloss: "Look at what you made of it, and what you will keep.",
   },
   {
     id: "significator-mind",
@@ -62,7 +66,8 @@ const RAW: Archetype[] = [
     stage: "significator",
     cycle: "mind",
     verb: "be",
-    gloss: "The self: the one who meets the moment.",
+    useWhen: "when no card fits",
+    gloss: "Simply act as yourself. Once per chapter.",
   },
 ];
 

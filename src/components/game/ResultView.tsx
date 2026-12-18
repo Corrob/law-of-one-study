@@ -9,14 +9,16 @@ interface ResultViewProps {
   answer: AnswerText;
   outcome: Outcome;
   returns: boolean;
+  /** Plain reason the answer did or did not meet the Moment. */
+  why?: string;
   panels: Panel[];
   onNext: () => void;
 }
 
 const OUTCOME_LABEL: Record<Outcome, string> = {
   resolved: "Resolved",
-  deep: "Deeply processed",
-  processed: "Processed",
+  deep: "You met this Moment fully",
+  processed: "You met this Moment",
   stays: "This stays with you",
 };
 
@@ -32,6 +34,7 @@ export function ResultView({
   answer,
   outcome,
   returns,
+  why,
   panels,
   onNext,
 }: ResultViewProps) {
@@ -53,6 +56,7 @@ export function ResultView({
           {OUTCOME_LABEL[outcome]}
           {stays && (returns ? ". It will come round again." : ". It goes with you into tomorrow.")}
         </p>
+        {why && <p className="mt-1 text-sm text-[var(--lo1-text-light)]">{why}</p>}
         {answer.refs && answer.refs.length > 0 && (
           <p className="mt-2 text-xs text-[var(--lo1-stardust)]">
             Ra{" "}

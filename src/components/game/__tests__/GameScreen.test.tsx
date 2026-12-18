@@ -23,9 +23,11 @@ describe("GameScreen", () => {
     const onFinish = jest.fn();
     render(<GameScreen chapter={prologue} onFinish={onFinish} />);
 
-    expect(screen.getByText(/You are a Logos, and you have made a world/)).toBeInTheDocument();
-    await cont(user, 2);
+    expect(screen.getByText(/You are a Logos: a creator/)).toBeInTheDocument();
+    await cont(user, 5);
 
+    expect(screen.getByText("Morning")).toBeInTheDocument();
+    expect(screen.getByText(/Goal: Watch three moments/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The question" })).toBeInTheDocument();
     await embody(user, "Matrix of Mind");
     expect(screen.getByText("Resolved")).toBeInTheDocument();
@@ -48,15 +50,21 @@ describe("GameScreen", () => {
   it("returns an unmet Moment with its hint, and shows the teaching once", async () => {
     const user = userEvent.setup();
     render(<GameScreen chapter={chapter1} onFinish={jest.fn()} />);
-    await cont(user, 2);
+    await cont(user, 5);
+
+    expect(screen.getByText("6:40 · Your bed")).toBeInTheDocument();
+    expect(screen.getByText(/thinking harder is not reaching it/)).toBeInTheDocument();
+    expect(screen.getByText(/Goal: Meet at least 3/)).toBeInTheDocument();
 
     await embody(user, "Catalyst of Mind");
     expect(screen.getByText(/This stays with you/)).toBeInTheDocument();
+    expect(screen.getByText(/This Moment needs something else/)).toBeInTheDocument();
     expect(screen.getByText(/Catalyst that is not used returns/)).toBeInTheDocument();
     await cont(user);
 
     await embody(user, "Catalyst of Mind"); // the message
-    expect(screen.getByText("Deeply processed")).toBeInTheDocument();
+    expect(screen.getByText("You met this Moment fully")).toBeInTheDocument();
+    expect(screen.getByText(/This is what the Moment asked for/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "93.11" })).toHaveAttribute(
       "href",
       "https://www.llresearch.org/channeling/ra-contact/93#11"
@@ -73,7 +81,7 @@ describe("GameScreen", () => {
   it("veils face-down Moments ahead until Matrix and Potentiator are both played", async () => {
     const user = userEvent.setup();
     render(<GameScreen chapter={chapter1} onFinish={jest.fn()} />);
-    await cont(user, 2);
+    await cont(user, 5);
 
     expect(screen.getAllByText("Veiled")).toHaveLength(2);
     await embody(user, "Potentiator of Mind");
@@ -88,7 +96,7 @@ describe("GameScreen", () => {
     const user = userEvent.setup();
     const onFinish = jest.fn();
     render(<GameScreen chapter={chapter1} onFinish={onFinish} />);
-    await cont(user, 2);
+    await cont(user, 5);
 
     await embody(user, "Potentiator of Mind"); // dream, deep
     await cont(user);
@@ -115,7 +123,7 @@ describe("GameScreen", () => {
   it("resolves the returning Moment in front of you with Process", async () => {
     const user = userEvent.setup();
     render(<GameScreen chapter={chapter1} onFinish={jest.fn()} />);
-    await cont(user, 2);
+    await cont(user, 5);
 
     await embody(user, "Catalyst of Mind"); // dream stays
     await cont(user);
@@ -130,7 +138,7 @@ describe("GameScreen", () => {
 
     expect(screen.getByRole("heading", { name: /The stranger/ })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Resolve with Process" }));
-    expect(screen.getByText("Processed 4 of 5")).toBeInTheDocument();
+    expect(screen.getByText("Met 4 of 5")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The evening" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Process/ })).not.toBeInTheDocument();
   });
@@ -138,7 +146,7 @@ describe("GameScreen", () => {
   it("resolves a returning Moment further ahead with Process", async () => {
     const user = userEvent.setup();
     render(<GameScreen chapter={chapter1} onFinish={jest.fn()} />);
-    await cont(user, 2);
+    await cont(user, 5);
 
     await embody(user, "Potentiator of Mind"); // dream, deep
     await cont(user);
@@ -150,7 +158,7 @@ describe("GameScreen", () => {
     // The meeting is in front; the stranger waits two places on.
     expect(screen.getByRole("heading", { name: "The meeting" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Process" }));
-    expect(screen.getByText("Processed 3 of 5")).toBeInTheDocument();
+    expect(screen.getByText("Met 3 of 5")).toBeInTheDocument();
     expect(screen.queryByText(/The stranger/)).not.toBeInTheDocument();
   });
 
@@ -158,7 +166,7 @@ describe("GameScreen", () => {
     const user = userEvent.setup();
     const onFinish = jest.fn();
     render(<GameScreen chapter={chapter1} onFinish={onFinish} />);
-    await cont(user, 2);
+    await cont(user, 5);
 
     const wrong: Record<string, string> = {
       "The dream": "Catalyst of Mind",

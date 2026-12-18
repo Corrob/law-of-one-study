@@ -235,6 +235,20 @@ Shown when fewer than 3 were processed:
 
 ---
 
+## Playtest notes
+
+**First playtest (owner).** Confusing which archetype to choose; story hard to follow; no sense of the goal. The disorientation was not intended. Causes and changes made in the prototype:
+
+| Problem | Cause | Change |
+|---|---|---|
+| Unclear which card to choose | Cards showed only a name and one verb; Moments gave no sign of what they asked for; new cards were explained after their first use | Every card now says when to use it. Chapter 1 Moments show a "what this moment is like" line. Each new card is introduced on its own panel before play. After an answer the game says why it did or did not fit. |
+| Story hard to follow | The Prologue never said who was being watched; Moments had no time or place; the jump from Logos to person was unexplained | Openings rewritten to say who you are and what you will see. Every Moment has a scene label. Chapter 1 opens by saying the watched being is now you. |
+| No goal | Pass condition was never stated | The goal is stated in the opening and shown throughout, with a count of Moments met. |
+
+The "what this moment is like" line makes Chapter 1 easy on purpose. Later chapters should withdraw it gradually so the player does the reading themselves.
+
+The prototype text in `src/lib/game/content/` is now ahead of the drafts above for openings and card introductions.
+
 ## Notes for the next pass
 
 - **Resonance spread.** Across Chapter 1, each of the four cards is the primary once or twice (Potentiator 1, Catalyst 2, Experience 1, Matrix 1) and each is a secondary at least once. Acting as yourself rescues one Moment per run.
