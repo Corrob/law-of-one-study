@@ -1,9 +1,9 @@
 # Archetype Game: Design Document
 
-**Status:** Draft v0.2, for iteration. Nothing here is built.
+**Status:** Draft v0.3, for iteration. Nothing here is built.
 **Working title:** *Catalyst* (alternatives: *The Great Way*, *Tableau*)
 
-A solo card game with a twelve-chapter journey for learning the 22 archetypes of the Ra Material by using them. Fully algorithmic: no LLM at play time, no accounts, original code-drawn artwork.
+A solo card game with a journey that begins before the veil, for learning the 22 archetypes of the Ra Material by using them. Fully algorithmic: no LLM at play time, no accounts, original code-drawn artwork.
 
 ---
 
@@ -57,7 +57,7 @@ Notes on confidence: most of this comes from interviews, reviews and review-arti
 
 ## 3. The game in one paragraph
 
-You play one year of an ordinary life in twelve chapters. Each chapter is a short run of **Moments**: everyday situations that arrive as catalyst. You answer each Moment twice over: first by choosing an archetype to embody (*which function does this call for?*), then by choosing a **reading** (*toward others, or toward self?*). A resonant archetype processes the Moment and your reading polarises it; a choice that does not meet the Moment leaves it unprocessed, and it comes back. Played archetypes fill the 7×3 **tableau**, where pairs and triads unlock abilities. New archetypes arrive a few at a time as the story moves from mind to body to spirit. The year ends with **The Choice**, which looks at how the Significator has been polarised.
+The journey opens from the Creator's side, before the veil, with only Matrix, Potentiator and Significator and nothing hidden. Then the veil falls and you play one year of an ordinary life. Each chapter is a short run of **Moments**: everyday situations that arrive as catalyst. You answer each Moment twice over: first by choosing an archetype to embody (*which function does this call for?*), then by choosing a **reading** (*toward others, or toward self?*). A resonant archetype processes the Moment and your reading polarises it; a choice that does not meet the Moment leaves it unprocessed, and it comes back. Played archetypes fill the 7×3 **tableau**, where pairs and triads unlock abilities. New archetypes arrive a few at a time as the story moves from mind to body to spirit. The year ends with **The Choice**, which looks at how the Significator has been polarised.
 
 ---
 
@@ -160,26 +160,35 @@ Then read:
 
 ## 5. The journey
 
-One year of an ordinary life, told in the second person, in twelve chapters. A small recurring cast (a sibling, a colleague, a neighbour, a stranger who keeps turning up) lets Moments form arcs, and a few Moments appear only if an earlier one was read a particular way.
+### 5.1 Shape
 
-Each chapter introduces one to three archetypes, plays as a short run using everything unlocked so far, and ends with a few lines of story. New cards arrive in Ra's pairs, and from Act II each new card is introduced beside the one already known from the same column, so the triads build up without a separate lesson.
+The story has two voices.
 
-| Ch. | Act | New archetypes | New rule | Moments |
+- **Before the veil (the Creator's view).** Short, mythic scenes in which a Logos watches its creation. Only the three archetypes that existed before the veil are in play: Matrix, Potentiator and Significator (79.20). Every Moment is face up, every Moment resolves, and nothing changes. There are no readings, no polarity bar and no Choice to reach. The player should feel in two or three minutes what the material says about that condition: it is harmonious and almost nothing is learned.
+- **After the veil (one life).** The Logos tries the experiment of forgetting. The view drops into one year of an ordinary life, told in the second person with a small recurring cast. Moments now arrive face down, some are not met and come back, and for the first time a Moment can be read toward others or toward self. Catalyst, Experience, Transformation and the Great Way arrive here because this is where the material says they arose.
+
+The same before-and-after opens each act: a brief pre-veil scene introduces the Matrix, Potentiator and Significator of the new complex, then the veil falls on it. The journey closes by returning to the Creator's view to see what the year's Choice added.
+
+This puts the lesson in the rules. The veil is not explained: the cards turn face down, the bar appears, and the game becomes worth playing.
+
+### 5.2 Chapters
+
+| Ch. | Voice | New archetypes | New rule | Moments |
 |---|---|---|---|---|
-| 1 | I. Mind | Matrix, Potentiator of Mind | Embodying; Unveil | 4 |
-| 2 | | Catalyst, Experience of Mind | Returning Moments; Process | 5 |
-| 3 | | Significator of Mind | Readings and the polarity bar; acting as yourself | 5 |
-| 4 | | Transformation, Great Way of Mind | Turn; cards now played once per run | 6 |
-| 5 | | The Choice (first meeting) | A small Choice closes the act | 6 |
-| 6 | II. Body | Matrix, Potentiator of Body | Complex matching: the same function in a second row | 6 |
-| 7 | | Catalyst, Experience of Body | none | 7 |
-| 8 | | Significator, Transformation, Great Way of Body | none | 7 |
-| 9 | III. Spirit | Matrix, Potentiator of Spirit | Triads | 8 |
-| 10 | | Catalyst, Experience of Spirit | none | 8 |
-| 11 | | Significator, Transformation, Great Way of Spirit | none | 9 |
-| 12 | IV. The Choice | none | Full deck, full thresholds | 10 |
+| Prologue | Before the veil | Matrix, Potentiator, Significator of Mind | Embodying; acting as yourself. Everything face up, nothing at stake. | 3 |
+| 1 | The veil falls | Catalyst, Experience of Mind | Face-down Moments; returning Moments; Unveil and Process | 5 |
+| 2 | One life | none | Readings and the polarity bar: the Significator can now choose | 5 |
+| 3 | | Transformation, Great Way of Mind | Turn; cards now played once per run | 6 |
+| 4 | | The Choice (first meeting) | A small Choice closes Act I | 6 |
+| 5 | Before the veil, then life | Matrix, Potentiator, Significator of Body | Complex matching: the same functions in a second row | 6 |
+| 6 | | Catalyst, Experience of Body | none | 7 |
+| 7 | | Transformation, Great Way of Body | none | 7 |
+| 8 | Before the veil, then life | Matrix, Potentiator, Significator of Spirit | Triads | 8 |
+| 9 | | Catalyst, Experience of Spirit | none | 8 |
+| 10 | | Transformation, Great Way of Spirit | none | 9 |
+| 11 | The Choice, then the Creator's view | none | Full deck, full thresholds | 10 |
 
-- **Passing a chapter.** Chapters 1–2: process more than half the Moments. From chapter 3: the chapter's Choice must be made, in either direction. A chapter not passed replays with its unprocessed Moments first.
+- **Passing a chapter.** The prologue cannot be failed. Chapter 1: process more than half the Moments. From chapter 2: the chapter's Choice must be made, in either direction. A chapter not passed replays with its unprocessed Moments first.
 - **Endings.** Act endings and the final chapter have two written variants, one for each polarity. The journey can be replayed along the other path.
 - **After the journey.** Free play with the full deck, and a daily run seeded the same for everyone.
 - **Journal.** Each archetype embodied for the first time unlocks its page: the card art, a paraphrase of its function, its pair and triad, and a link into the existing study content.
@@ -217,7 +226,7 @@ All 22 cards will be drawn in code by Claude as SVG, replacing the linked third-
 
 ## 8. Building and testing it
 
-- **Paper first.** Chapters 1–4 can be played with index cards. Do that before writing code.
+- **Paper first.** The prologue and chapters 1–4 can be played with index cards. Do that before writing code.
 - **Pure engine.** A deterministic, seeded reducer in `src/lib/game/` with no UI dependencies, content validated by Zod schemas, unit tests on every rule.
 - **Simulated balance.** Bots can play thousands of runs. Targets: random play rarely makes The Choice; a player who reads the Moments usually can toward others; toward self is reachable but demanding.
 - **Storage.** `localStorage` only: chapter progress, journal, carried-over Moments.
@@ -229,15 +238,16 @@ All 22 cards will be drawn in code by Claude as SVG, replacing the linked third-
 
 1. **Stored bias.** Should earlier readings make later ones in the same direction easier, as 94.12 suggests, or is the single bar enough?
 2. **Polarity per complex.** One bar (proposed), or one per Significator, so a run can be polarised in mind but not in body?
-3. **The story's setting.** A modern ordinary life (proposed), or a student being shown the images in the manner Ra describes (88.24)?
+3. **The pre-veil scenes.** They must be short enough that "nothing at stake" reads as a point being made, not as a dull opening. What do pre-veil Moments look like? They need grounding in what the sessions say about that condition (77–79, 82–83) before any are written.
 4. **The Choice as a playable card.** Should 22 be usable once mid-run, for instance to answer a face-down Moment without seeing it?
 5. **The player's own reading.** Is there a place for "I see this differently", such as tagging a Moment with your own archetype?
 6. **Moment sources.** Everyday situations only, or also situations paraphrased from the sessions?
-7. **Citations to confirm before any text ships:** the 51% and 95% thresholds, and the recurrence of unused catalyst.
+7. **Citations to confirm before any text ships:** the 51% and 95% thresholds, the recurrence of unused catalyst, and the description of pre-veil experience.
 
 ---
 
 ## Changelog
 
+- **v0.3** Journey now begins from the Creator's perspective before the veil with Matrix, Potentiator and Significator only; the veil's arrival introduces hidden Moments, polarity and the remaining archetypes. Each act opens with a pre-veil scene.
 - **v0.2** Polarity added: readings, polarity bar, The Choice using the harvest thresholds. Significators moved onto the board as the player. Twelve-chapter journey with gradual unlocks replaces cycle unlocks. Experience points removed; pairs and triads now grant abilities. Art to be code-drawn SVG.
 - **v0.1** Initial draft: research summary, core loop, rules, progression, art direction.
