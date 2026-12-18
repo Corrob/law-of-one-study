@@ -173,6 +173,8 @@ This puts the lesson in the rules. The veil is not explained: the cards turn fac
 
 ### 5.2 Chapters
 
+The Prologue and Chapter 1 are drafted in full in [`archetype-game-chapters.md`](./archetype-game-chapters.md).
+
 | Ch. | Voice | New archetypes | New rule | Moments |
 |---|---|---|---|---|
 | Prologue | Before the veil | Matrix, Potentiator, Significator of Mind | Embodying; acting as yourself. Everything face up, nothing at stake. | 3 |
@@ -248,6 +250,7 @@ All 22 cards will be drawn in code by Claude as SVG, replacing the linked third-
 
 ## Changelog
 
+- **v0.3.1** Prologue and Chapter 1 drafted in `archetype-game-chapters.md`.
 - **v0.3** Journey now begins from the Creator's perspective before the veil with Matrix, Potentiator and Significator only; the veil's arrival introduces hidden Moments, polarity and the remaining archetypes. Each act opens with a pre-veil scene.
 - **v0.2** Polarity added: readings, polarity bar, The Choice using the harvest thresholds. Significators moved onto the board as the player. Twelve-chapter journey with gradual unlocks replaces cycle unlocks. Experience points removed; pairs and triads now grant abilities. Art to be code-drawn SVG.
 - **v0.1** Initial draft: research summary, core loop, rules, progression, art direction.
