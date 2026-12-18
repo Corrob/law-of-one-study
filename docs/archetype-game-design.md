@@ -1,9 +1,9 @@
 # Archetype Game: Design Document
 
-**Status:** Draft v0.1, for iteration. Nothing here is built.
+**Status:** Draft v0.2, for iteration. Nothing here is built.
 **Working title:** *Catalyst* (alternatives: *The Great Way*, *Tableau*)
 
-A short solo card game for learning the 22 archetypes of the Ra Material by using them. Fully algorithmic: no LLM at play time, no accounts, original artwork.
+A solo card game with a twelve-chapter journey for learning the 22 archetypes of the Ra Material by using them. Fully algorithmic: no LLM at play time, no accounts, original code-drawn artwork.
 
 ---
 
@@ -28,9 +28,10 @@ The third row is the real goal. The first two are what make it possible.
 ### Constraints from the material
 
 - **Not divination.** Ra is explicit that the Major Arcana are not for divination (88.23). The game never draws a card "for you" or tells your day. The player always chooses.
-- **Personal interpretation is expected** (91.34). The game cannot mark a reading of a situation as wrong. See §4.4 for how the rules handle this.
+- **Personal interpretation is expected** (91.34). The game cannot mark a reading of a situation as wrong. See §4.5 for how the rules handle this.
 - **Paraphrase and link.** Like Ask, in-game text paraphrases Ra and links the session on llresearch.org. No long verbatim quotes on cards.
 - **Tone.** No combat, no opponents, no health bars. The only "opposition" is unused catalyst.
+- **Both paths, without caricature.** Polarity is central to The Choice, so the game offers both. The service-to-self reading of a Moment is written as control and self-protection, not villainy, and the game shows consequences without preaching.
 
 ---
 
@@ -41,12 +42,12 @@ Notes on confidence: most of this comes from interviews, reviews and review-arti
 | Finding | Source | What it means for this game |
 |---|---|---|
 | Learning content works best when it lives in the core mechanic, not in the theme around it ("intrinsic integration"). Recent reviews call this better supported in theory than by experiment. | [Habgood et al. 2005](https://ideas.repec.org/a/sae/simgam/v36y2005i4p483-498.html), [Habgood thesis 2007](https://eprints.nottingham.ac.uk/10385) | The 7×3 grid, the pairs and the triads must *be* the rules. A trivia quiz with tarot art would fail this test. |
-| Retrieval practice and spacing are among the most robust learning effects (roughly g ≈ 0.5 and g ≈ 0.74 in meta-analyses). Retrieval without feedback can backfire. Interleaving helps only under some conditions. | [Rohrer & Pashler 2010](https://home.cs.colorado.edu/~mozer/Teaching/syllabi/TopicsInCognitiveScienceFall2011/RohrerPashler2010ER.pdf), [Carpenter et al. 2022](https://www.nature.com/articles/s44159-022-00089-1) | Every play shows a reflection. Unprocessed moments come back later (spacing). Teach one cycle at a time before mixing them. |
+| Retrieval practice and spacing are among the most robust learning effects (roughly g ≈ 0.5 and g ≈ 0.74 in meta-analyses). Retrieval without feedback can backfire. Interleaving helps only under some conditions. | [Rohrer & Pashler 2010](https://home.cs.colorado.edu/~mozer/Teaching/syllabi/TopicsInCognitiveScienceFall2011/RohrerPashler2010ER.pdf), [Carpenter et al. 2022](https://www.nature.com/articles/s44159-022-00089-1) | Every play shows a reflection. Unprocessed moments come back later (spacing). Introduce a few archetypes at a time before mixing cycles. |
 | In scenario-based learning, show a believable consequence, not a verdict. If one option is obviously best, the learner is spotting answers, not judging. Early choices should affect what follows. Practitioner guidance, little controlled research. | [Training Industry](https://trainingindustry.com/articles/content-development/show-dont-tell-a-better-approach-to-feedback/), [ATD](https://www.td.org/content/atd-blog/branching-scenarios-5-principles-for-building-decision-making-skills) | No red crosses. A weak response leaves the moment "still with you" and it returns. Each moment has more than one resonant archetype. |
 | *Signs of the Sojourner* models conversation with cards instead of battles. The deck is about ten cards, each gain costs a card, and the deck stands for who the character is. | [Game Developer interview](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-), [Vice](https://www.vice.com/en/article/how-signs-of-the-sojourner-tries-to-rethink-the-video-game-dialogue-tree) | Non-combat card play is proven. Keep the deck tiny: one copy of each archetype, nothing else. |
 | *Reigns* reduces a management sim to one swipe and four meters. A minority of cards that remember earlier choices make a random pool feel authored. Critics found pure randomness hard to balance. | [Game Developer deep dive](https://gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-), [Emily Short](https://emshort.blog/2016/08/20/reigns/) | One decision per turn, playable one-handed on a phone. Add a few follow-up moments that depend on earlier plays. |
-| *Slay the Spire* gave every card a distinct purpose and balanced with run telemetry plus playtester feedback. The designer warns metrics alone mislead. | [GDC 2019 talk](https://gdcvault.com/play/1025731/), [Game Developer](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder) | Seven functions, seven distinct effects. PostHog is already in the stack: log which archetypes get played and which moments never resolve. |
-| *Balatro* uses few systems explored deeply, in runs short enough for one sitting. Its main frustration is a random boss cancelling a build. | [Game Wisdom](https://game-wisdom.com/analysis/balatro), [GMTK](https://gmtk.substack.com/p/balatros-cursed-design-problem) | Runs of 5–8 minutes. No moment may make a hand useless. |
+| *Slay the Spire* gave every card a distinct purpose and balanced with run telemetry plus playtester feedback. The designer warns metrics alone mislead. | [GDC 2019 talk](https://gdcvault.com/play/1025731/), [Game Developer](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder) | Each pair and each Significator does something distinct. PostHog is already in the stack: log which archetypes get played and which moments never resolve. |
+| *Balatro* uses few systems explored deeply, in runs short enough for one sitting. Its main frustration is a random boss cancelling a build. | [Game Wisdom](https://game-wisdom.com/analysis/balatro), [GMTK](https://gmtk.substack.com/p/balatros-cursed-design-problem) | Chapters of 5–8 minutes. Acting as yourself (§4.2) means no hand is ever useless. |
 | The Transformational Framework asks designers to state the player change, the barriers to it and how it will be assessed before building. | [Culyba 2018, ETC Press](https://press.etc.cmu.edu/books/transformational-framework) | §1 states the change, §7 the barriers, §8 the assessment. |
 | Existing tarot games (*Cartomantic*, *Taromancy*, *Tarot*) mostly use the Major Arcana as theme for combat deckbuilders. | [Pocket Tactics](https://www.pockettactics.com/cosmic-wheel-sisterhood/tarot-in-games), [PC Gamer](https://www.pcgamer.com/au/read-your-future-with-22-videogame-interpretations-of-the-tarot/) | Nothing found that teaches the archetypes as functions. The gap is real. |
 
@@ -56,27 +57,33 @@ Notes on confidence: most of this comes from interviews, reviews and review-arti
 
 ## 3. The game in one paragraph
 
-A run is one small "incarnation" of about ten **Moments**: short, ordinary situations that arrive as catalyst. You hold a hand of archetype cards and answer each Moment by choosing one archetype to embody. A resonant choice turns the Moment into **Experience**; a choice that does not meet it leaves it unprocessed, and it comes back later in the run. Each archetype you play takes its place in the 7×3 **tableau**, where completing pairs and triads earns further Experience. The run ends with **The Choice**: enough Experience and the choice is made; too little and the lessons return next time.
+You play one year of an ordinary life in twelve chapters. Each chapter is a short run of **Moments**: everyday situations that arrive as catalyst. You answer each Moment twice over: first by choosing an archetype to embody (*which function does this call for?*), then by choosing a **reading** (*toward others, or toward self?*). A resonant archetype processes the Moment and your reading polarises it; a choice that does not meet the Moment leaves it unprocessed, and it comes back. Played archetypes fill the 7×3 **tableau**, where pairs and triads unlock abilities. New archetypes arrive a few at a time as the story moves from mind to body to spirit. The year ends with **The Choice**, which looks at how the Significator has been polarised.
 
 ---
 
-## 4. Rules (v0.1)
+## 4. Rules (v0.2)
 
 ### 4.1 Components
 
-- **Archetype deck:** 21 cards, one per archetype, plus The Choice (22) held apart.
-- **Moment deck:** authored situations. Each has a *complex* (mind, body or spirit), one *primary* stage it asks for, and one or two *secondary* stages.
-- **Tableau:** an empty 3×7 grid. Rows are Mind, Body, Spirit. Columns are Matrix to Great Way.
+- **Archetype deck:** the Matrix, Potentiator, Catalyst, Experience, Transformation and Great Way of each cycle: 18 cards at full size, one copy each.
+- **Significators:** not in the deck. The three Significators (5, 12, 19) sit in their tableau cells from the start. They are you: the one who acts and is acted upon.
+- **The Choice (22):** held apart until the end of the run.
+- **Moment deck:** authored situations. Each has a *complex* (mind, body or spirit), one *primary* stage it asks for, one or two *secondary* stages, and two readings.
+- **Tableau:** a 3×7 grid. Rows are Mind, Body, Spirit. Columns are Matrix to Great Way.
+- **Polarity bar:** one bar with a segment per Moment in the run. Segments fill from the right for *toward others*, from the left for *toward self*, and stay empty for unprocessed Moments.
 
 ### 4.2 Turn
 
 1. The current Moment is shown. The next two are visible in a queue; some are face down (the veil).
-2. Choose one of the 4 cards in hand to embody.
-3. Resolve resonance (§4.3). Show the reflection text.
-4. Place the card in its tableau cell. Check for pairs and triads (§4.5).
-5. Draw one card.
+2. **Embody:** choose one of the cards in hand (4 at full size).
+3. Resolve resonance (§4.3) and show the archetype's reflection.
+4. **Read:** if the Moment was processed, choose its reading (§4.4). The polarity bar fills one segment.
+5. Place the card in its tableau cell. Check for pairs and triads (§4.6).
+6. Draw one card.
 
-A played archetype stays in the tableau for the rest of the run, so each can be embodied once per run. Spending the Matrix of Mind now means not having it later.
+A played archetype stays in the tableau, so each can be embodied once per run. In early chapters with fewer than seven cards, cards return to hand instead.
+
+**Acting as yourself.** Once per run for each Significator on the board, you may answer a Moment with no card at all. It processes at resonance 2. This is the answer to a hand that does not fit, and it teaches what the Significator is: the self that can simply own the moment.
 
 ### 4.3 Resonance
 
@@ -86,75 +93,112 @@ A played archetype stays in the tableau for the rest of the run, so each can be 
 | Card's stage is the Moment's primary stage | +2 |
 | Card's stage is a secondary stage | +1 |
 
-- **3:** deeply processed. Gain 2 Experience.
-- **2:** processed. Gain 1 Experience.
+- **3:** deeply processed. Draw an extra card.
+- **2:** processed.
 - **0–1:** the Moment stays with you. It rejoins the queue three places later, now showing a hint about what it asks for.
 
-The right function in a different complex (Potentiator of Body for a mind Moment) scores 2 and still processes. The right complex with an unrelated function scores 1 and does not. Function matters more than cycle.
+The right function in a different complex scores 2 and still processes. The right complex with an unrelated function scores 1 and does not. Function matters more than cycle.
 
-### 4.4 Why this is not a quiz
+### 4.4 Readings and polarity
 
-- Every Moment has two or three archetypes that process it, each with its own reflection text.
-- A weak response gets a consequence ("this is still with you"), never a "wrong".
-- A returning Moment is how the game does spaced repetition. It is also true to the material's picture of catalyst that goes partly used (92.14).
-- Moments still unprocessed at the end of a run are saved and open the next one.
+A processed Moment becomes Experience, and Experience is always stored with a lean (94.12). So each Moment offers two readings:
 
-### 4.5 Tableau bonuses
+- **Toward self:** what the moment can do for me; control, protection, advantage.
+- **Toward others:** what the moment asks me to give, accept or understand.
 
-| Completed | Experience | Effect |
-|---|---|---|
-| Matrix + Potentiator, same row | +1 | Unveil: turn all face-down Moments in the queue face up |
-| Catalyst + Experience, same row | +1 | Process: resolve one returning Moment immediately |
-| Transformation + Great Way, same row | +1 | Hand size +1 for the rest of the run |
-| Triad (one stage in all three rows) | +2 | none |
-| Each Significator in the tableau | counted at The Choice | see §4.6 |
+The toward-self reading is listed first. Ra describes catalyst as tending to suggest the left-hand path (93.13–93.14), so the reactive reading is the one nearest to hand.
 
-The pair effects are chosen to act out the relationship: the conscious reaching into the unconscious reveals what was hidden; catalyst met with experience gets processed.
+Writing cost is kept down by attaching readings to the Moment, not to each archetype: a Moment needs two or three archetype reflections plus two readings.
 
-### 4.6 Ending: The Choice
+### 4.5 Why this is not a quiz
 
-After the last Moment, The Choice is played automatically. Total Experience, plus 1 per Significator in the tableau (5 and 22 are the pair Ra points to), is compared with a threshold.
+- Every Moment has two or three archetypes that process it, each with its own reflection.
+- Neither reading is marked right. Each shows a short, believable consequence.
+- A weak response gets "this is still with you", never "wrong", and the Moment returns. That return is the game's spaced repetition, and it matches the material's picture of catalyst only partly used (92.14).
+- Moments unprocessed at the end of a run are saved and open the next one.
 
-- **At or above:** the choice is made. The run is complete and newly embodied archetypes are added to the journal.
-- **Below:** no failure screen. The unprocessed Moments carry forward.
+### 4.6 Tableau abilities
 
-The threshold will be set by simulation (§8), not by guess.
+| Completed | Ability |
+|---|---|
+| Matrix + Potentiator, same row | **Unveil:** turn all face-down Moments in the queue face up |
+| Catalyst + Experience, same row | **Process:** resolve one returning Moment now, with a reading of your choice |
+| Transformation + Great Way, same row | **Turn:** change the reading of one Moment already processed |
+| Triad (one stage in all three rows) | Hand size +1 for the rest of the run |
 
-### 4.7 Example turn
+Each ability acts out its relationship: the conscious reaching into the unconscious reveals what was hidden; catalyst met with experience is processed; transformation is the changing of a path already taken.
+
+### 4.7 Ending: The Choice
+
+After the last Moment, The Choice is played. It reads the polarity bar using the thresholds Ra gives for harvest (session 17; exact citation to confirm):
+
+| Share of the run's Moments | Outcome |
+|---|---|
+| 51% or more read toward others | The Choice is made: service to others |
+| 95% or more read toward self | The Choice is made: service to self |
+| Anything else | Not yet chosen. Unprocessed Moments carry into the next run. |
+
+In a ten-Moment run that is six Moments toward others, or all ten toward self. The asymmetry is the lesson: the negative path demands that every Moment be processed and every reading be consistent, and mixing readings leads nowhere. No rule punishes indecision. It is simply what an unfilled or divided bar adds up to.
+
+### 4.8 Example turn
 
 > **Moment (mind):** You have been turning the same decision over for three days. Every list of pros and cons comes out even.
 > *Primary:* Potentiator. *Secondary:* Matrix.
 
-- Play **Potentiator of Mind** → resonance 3. Reflection: the conscious mind has done what it can; the answer may be waiting in what you have not yet consulted. Link: 92.
-- Play **Matrix of Mind** → resonance 2. Reflection: set the lists down and return to the mind before it filled up. Link: 91.35.
-- Play **Great Way of Mind** → resonance 1. The Moment returns in three turns with the hint "something below the surface has not been heard."
+Embody:
+
+- **Potentiator of Mind** → resonance 3. The conscious mind has done what it can; the answer may be waiting in what you have not yet consulted. Link: 92.
+- **Matrix of Mind** → resonance 2. Set the lists down and return to the mind before it filled up. Link: 91.35.
+- **Great Way of Mind** → resonance 1. The Moment returns in three turns with the hint "something below the surface has not been heard."
+
+Then read:
+
+- **Toward self:** you choose the option that leaves you owing nobody anything.
+- **Toward others:** you choose the option you would be glad to explain to the people it touches.
 
 ---
 
-## 5. Progression
+## 5. The journey
 
-| Unlock | Deck | Hand | Moments per run | Teaches |
+One year of an ordinary life, told in the second person, in twelve chapters. A small recurring cast (a sibling, a colleague, a neighbour, a stranger who keeps turning up) lets Moments form arcs, and a few Moments appear only if an earlier one was read a particular way.
+
+Each chapter introduces one to three archetypes, plays as a short run using everything unlocked so far, and ends with a few lines of story. New cards arrive in Ra's pairs, and from Act II each new card is introduced beside the one already known from the same column, so the triads build up without a separate lesson.
+
+| Ch. | Act | New archetypes | New rule | Moments |
 |---|---|---|---|---|
-| First runs | Mind cycle (7) | 3 | 5 | The seven functions, the three pairs |
-| After 3 completed runs | + Body (14) | 4 | 8 | Function across two complexes |
-| After 3 more | + Spirit (21) | 4 | 10 | Triads, the full grid |
-| Always | Daily run | — | — | One seeded run per day, the same for everyone |
+| 1 | I. Mind | Matrix, Potentiator of Mind | Embodying; Unveil | 4 |
+| 2 | | Catalyst, Experience of Mind | Returning Moments; Process | 5 |
+| 3 | | Significator of Mind | Readings and the polarity bar; acting as yourself | 5 |
+| 4 | | Transformation, Great Way of Mind | Turn; cards now played once per run | 6 |
+| 5 | | The Choice (first meeting) | A small Choice closes the act | 6 |
+| 6 | II. Body | Matrix, Potentiator of Body | Complex matching: the same function in a second row | 6 |
+| 7 | | Catalyst, Experience of Body | none | 7 |
+| 8 | | Significator, Transformation, Great Way of Body | none | 7 |
+| 9 | III. Spirit | Matrix, Potentiator of Spirit | Triads | 8 |
+| 10 | | Catalyst, Experience of Spirit | none | 8 |
+| 11 | | Significator, Transformation, Great Way of Spirit | none | 9 |
+| 12 | IV. The Choice | none | Full deck, full thresholds | 10 |
 
-Starting with seven cards keeps the first session learnable and follows the order Ra gives for the foundation: mind, then body, then spirit (77.12).
+- **Passing a chapter.** Chapters 1–2: process more than half the Moments. From chapter 3: the chapter's Choice must be made, in either direction. A chapter not passed replays with its unprocessed Moments first.
+- **Endings.** Act endings and the final chapter have two written variants, one for each polarity. The journey can be replayed along the other path.
+- **After the journey.** Free play with the full deck, and a daily run seeded the same for everyone.
+- **Journal.** Each archetype embodied for the first time unlocks its page: the card art, a paraphrase of its function, its pair and triad, and a link into the existing study content.
 
-**Journal.** Each archetype embodied for the first time unlocks its page: the card art, a short paraphrase of its function, its pair and triad, and a link into the existing study content. This is the collection element, and it doubles as a reference.
+**Writing load.** About 80 Moments for the full journey, each with roughly three reflections and two readings: around 400 short texts per language, plus chapter prose. Act I alone is about 26 Moments, around 130 texts, and is a complete first release.
 
 ---
 
 ## 6. Artwork direction
 
-Original art for all 22 cards, replacing the linked third-party images.
+All 22 cards will be drawn in code by Claude as SVG, replacing the linked third-party images.
 
-- **Keep what Ra attests.** Each file in `docs/archetypes/` already has a visual symbolism table drawn from the sessions (for card 3: the seated figure, the leftward gaze, the bird). Those symbols are the brief for each card.
+- **Keep what Ra attests.** Each file in `docs/archetypes/` has a visual symbolism table drawn from the sessions (for card 3: the seated figure, the leftward gaze, the bird). Those tables are the brief for each card.
 - **Drop what Ra asked removed.** The astrological additions (96.20 and similar).
-- **A frame that teaches.** One colour per cycle, one glyph per stage, the card's number and its tableau position shown as a small 3×7 dot grid with one dot lit.
-- **Style.** Flat, geometric and readable at phone size on the dark theme, with a light-theme variant. SVG would keep the bundle small and let the theme recolour the cards.
-- **To decide:** how the male and female figures Ra treats as symbols are drawn in a modern style without losing the meaning Ra gives them; and who makes the art (see §9).
+- **A shared symbol library.** Recurring elements (figure, sun, bird, veil, pillars, chequered ground) are drawn once as reusable SVG parts and composed per card, so the set stays consistent and a correction to one symbol updates every card that uses it.
+- **A frame that teaches.** One colour per cycle, one glyph per stage, the card's number, and its tableau position shown as a small 3×7 dot grid with one dot lit.
+- **Style.** Flat, geometric, readable at phone size. Colours come from the theme tokens so cards follow dark and light mode.
+- **Process.** A per-card brief (symbols, composition, facing) is written into this document before drawing; cards are reviewed from rendered screenshots, the Mind cycle first.
+- **To decide:** how the male and female figures Ra treats as symbols are drawn in a modern style without losing the meaning Ra gives them.
 
 ---
 
@@ -162,36 +206,38 @@ Original art for all 22 cards, replacing the linked third-party images.
 
 | Barrier | Response |
 |---|---|
-| The vocabulary is dense (Potentiator, Significator) | Mind cycle first. Each card carries a plain one-line verb: *reach*, *listen*, *receive*, *digest*, *be*, *release*, *rest in the whole*. |
+| The vocabulary is dense (Potentiator, Significator) | Two cards at a time. Each card carries a plain one-line verb: *reach*, *listen*, *receive*, *digest*, *be*, *release*, *rest in the whole*. |
 | A game may seem to trivialise sacred material | Quiet tone, no scores to brag about, Ra's cautions shown in the introduction. |
-| Tarot suggests fortune-telling | The player always chooses. Nothing is ever dealt as a "reading". |
-| Authored situations encode one person's interpretation | Several resonant archetypes per Moment; community review of the Moment set; the content lives in open JSON anyone can propose changes to. |
-| Four locales multiply the writing | English first. Estimate for the mind-cycle release: 20 Moments × about 3 reflections = about 60 short texts per language. |
+| Tarot suggests fortune-telling | The player always chooses. Nothing is ever dealt as a "reading" of the player. |
+| Offering the service-to-self path may trouble some players | Both readings are plain and unglamorous, consequences are shown, and the thresholds are Ra's own. |
+| Authored situations encode one person's interpretation | Several resonant archetypes per Moment; community review of the Moment set; content in open JSON anyone can propose changes to. |
+| Four locales multiply the writing | English first, Act I first (§5). |
 
 ---
 
 ## 8. Building and testing it
 
-- **Paper first.** The rules above can be played with index cards. Do that before writing code.
-- **Pure engine.** A deterministic, seeded reducer in `src/lib/game/` with no UI dependencies, validated content schemas (Zod), unit tests on every rule.
-- **Simulated balance.** Because the game is algorithmic, bots can play thousands of runs. Target to tune towards: random play rarely reaches the threshold, a player who reads the Moments usually does.
-- **Storage.** `localStorage` only: unlocked cycles, journal, carried-over Moments.
-- **Assessment.** Anonymous PostHog events: archetype pick rates, Moments that never resolve (probably badly written), run completion, return visits. Signs the game teaches: fewer returning Moments per run over a player's first ten runs.
+- **Paper first.** Chapters 1–4 can be played with index cards. Do that before writing code.
+- **Pure engine.** A deterministic, seeded reducer in `src/lib/game/` with no UI dependencies, content validated by Zod schemas, unit tests on every rule.
+- **Simulated balance.** Bots can play thousands of runs. Targets: random play rarely makes The Choice; a player who reads the Moments usually can toward others; toward self is reachable but demanding.
+- **Storage.** `localStorage` only: chapter progress, journal, carried-over Moments.
+- **Assessment.** Anonymous PostHog events: archetype pick rates, Moments that never resolve (probably badly written), chapter completion, reading split, return visits. A sign the game teaches: fewer returning Moments per run as a player advances.
 
 ---
 
 ## 9. Open questions
 
-1. **Polarity.** The archetypes describe both paths, and Experience is stored with a bias (94.12). Should a response also carry a service-to-others or service-to-self reading, with The Choice depending on how polarised the run was? Recommendation: not in the first version. It doubles the writing and changes the tone.
-2. **Unlock order.** By cycle (proposed) is more playable. By triad is closer to Ra's stage-one order (1, 8, 15; 2, 9, 16...). Could the journal present triads while play unlocks by cycle?
-3. **The Choice as a playable card.** Should 22 be usable once mid-run, for instance to answer a face-down Moment without seeing it?
-4. **The player's own reading.** Is there a place for "I see this differently" that does not need an LLM, such as letting a player tag a Moment with their own archetype?
-5. **Art production.** Commissioned illustrator, generated then redrawn, or code-drawn SVG?
-6. **Moment sources.** Everyday situations only, or also situations paraphrased from the sessions themselves?
-7. **Citations to confirm before any text ships:** the recurrence of unused catalyst, and the harvest thresholds if polarity is added.
+1. **Stored bias.** Should earlier readings make later ones in the same direction easier, as 94.12 suggests, or is the single bar enough?
+2. **Polarity per complex.** One bar (proposed), or one per Significator, so a run can be polarised in mind but not in body?
+3. **The story's setting.** A modern ordinary life (proposed), or a student being shown the images in the manner Ra describes (88.24)?
+4. **The Choice as a playable card.** Should 22 be usable once mid-run, for instance to answer a face-down Moment without seeing it?
+5. **The player's own reading.** Is there a place for "I see this differently", such as tagging a Moment with your own archetype?
+6. **Moment sources.** Everyday situations only, or also situations paraphrased from the sessions?
+7. **Citations to confirm before any text ships:** the 51% and 95% thresholds, and the recurrence of unused catalyst.
 
 ---
 
 ## Changelog
 
+- **v0.2** Polarity added: readings, polarity bar, The Choice using the harvest thresholds. Significators moved onto the board as the player. Twelve-chapter journey with gradual unlocks replaces cycle unlocks. Experience points removed; pairs and triads now grant abilities. Art to be code-drawn SVG.
 - **v0.1** Initial draft: research summary, core loop, rules, progression, art direction.
